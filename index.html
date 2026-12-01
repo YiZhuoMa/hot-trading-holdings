@@ -37,6 +37,14 @@
   .signal-active { font-weight: 700; color: #1f77b4; }
   .signal-muted { color: #9ca3af; }
   .footnote { color: #6b7280; font-size: 85%; margin-top: 16px; line-height: 1.5; }
+  /* 手改价格 (仅本页临时, 刷新即恢复收盘价) */
+  input.px-in { width: 92px; font-size: 14px; padding: 3px 6px; text-align: right; border: 1px solid #cbd5e1;
+                border-radius: 4px; font-family: ui-monospace, Consolas, monospace; }
+  td.px-edited { background: #fef9c3; }
+  td.px-edited input.px-in { border-color: #ca8a04; font-weight: 700; }
+  .px-close { display: block; color: #92400e; font-size: 11px; margin-top: 2px; }
+  button.px-reset, button.px-reset-all { font-size: 12px; padding: 1px 6px; margin-left: 4px; cursor: pointer;
+                border: 1px solid #ca8a04; background: #fff; color: #92400e; border-radius: 4px; }
   code.ticker { background: #eef2ff; padding: 1px 6px; border-radius: 3px; font-family: ui-monospace, Consolas, monospace; }
 
   /* IndexTrading 视图 */
@@ -121,7 +129,7 @@
       <th>公司名</th>
       <th>Asym120</th>
       <th>A20 (overnight)</th>
-      <th>最新价 ($)</th>
+      <th>最新价 ($)<br><small style="font-weight:400;color:#6b7280">默认收盘价，可手改</small><button type="button" class="px-reset-all" id="px-reset-all" style="display:none">全部恢复</button></th>
       <th>分配金额 ($)</th>
       <th>买入股数</th>
       <th>真实成本 ($)</th>
@@ -239,7 +247,7 @@
   <thead>
     <tr>
       <th>Ticker</th><th>公司名</th><th>量排名</th><th>目标权重</th>
-      <th>最新价 ($)</th><th>分配金额 ($)</th><th>买入股数</th><th>真实成本 ($)</th>
+      <th>最新价 ($)<br><small style="font-weight:400;color:#6b7280">默认收盘价，可手改</small><button type="button" class="px-reset-all" id="lv-px-reset-all" style="display:none">全部恢复</button></th><th>分配金额 ($)</th><th>买入股数</th><th>真实成本 ($)</th>
     </tr>
   </thead>
   <tbody id="lv-tbody"></tbody>
@@ -374,7 +382,7 @@ const DATA = {
   ]
 };
 const DATA_INDEX = {
-  "generated_at": "2026-12-01 10:10:25",
+  "generated_at": "2026-12-01 22:45:52",
   "start_date": "2026-01-26",
   "rows": [
     {
@@ -4755,6 +4763,49 @@ function levFactor() {
   return (sel && sel.value === '2' && LEV_POS) ? LEV_POS : 1;
 }
 
+/* 手改价格: ovr = {ticker: 手填价}, 仅存在内存, 刷新即丢 (调仓时开盘价偏离昨收用) */
+function pxCell(ticker, closePx, ovr) {
+  const edited = Object.prototype.hasOwnProperty.call(ovr, ticker);
+  const v = edited ? ovr[ticker] : closePx;
+  let html = '<td' + (edited ? ' class="px-edited"' : '') + '>'
+    + '<input type="number" class="px-in" step="0.01" min="0" data-tk="' + ticker + '" value="'
+    + (v ? v : '') + '" title="回车或点别处生效；清空恢复收盘价">';
+  if (edited) {
+    const chg = (closePx && closePx > 0) ? (v / closePx - 1) * 100 : null;
+    html += '<button type="button" class="px-reset" data-tk="' + ticker + '" title="恢复收盘价">↺</button>'
+      + '<span class="px-close">收盘 ' + (closePx ? fmtMoney(closePx) : '—')
+      + (chg !== null ? ' (' + (chg >= 0 ? '+' : '') + chg.toFixed(2) + '%)' : '') + '</span>';
+  }
+  return html + '</td>';
+}
+function pxBind(tbodyId, resetAllId, ovr, closeOf, redraw) {
+  const tb = document.getElementById(tbodyId);
+  tb.addEventListener('change', e => {
+    if (!e.target.classList.contains('px-in')) return;
+    const tk = e.target.dataset.tk;
+    const v = parseFloat(e.target.value);
+    const c = closeOf(tk);
+    if (isNaN(v) || v <= 0 || (c && Math.abs(v - c) < 1e-9)) delete ovr[tk];
+    else ovr[tk] = v;
+    redraw();
+  });
+  tb.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.classList.contains('px-in')) e.target.blur();
+  });
+  tb.addEventListener('click', e => {
+    if (!e.target.classList.contains('px-reset')) return;
+    delete ovr[e.target.dataset.tk];
+    redraw();
+  });
+  document.getElementById(resetAllId).addEventListener('click', () => {
+    Object.keys(ovr).forEach(k => delete ovr[k]);
+    redraw();
+  });
+}
+function pxShowResetAll(id, ovr) {
+  document.getElementById(id).style.display = Object.keys(ovr).length ? '' : 'none';
+}
+
 function fmtMoney(v) {
   if (v === null || v === undefined || isNaN(v)) return '—';
   return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -4770,6 +4821,7 @@ function fmtSig(v, isPercent) {
 }
 
 let R4_TARGET = [];
+const R4_PX_OVR = {};
 
 function recalc() {
   const cap = parseFloat(document.getElementById('capital').value) || 0;
@@ -4788,7 +4840,7 @@ function recalc() {
     const basketWeight = (h.weight === undefined || h.weight === null) ? (n > 0 ? 1 / n : 0) : h.weight;
     const perStock = cap * GATE_POS * LEV * basketWeight;
     deployed += perStock;
-    const price = h.price;
+    const price = Object.prototype.hasOwnProperty.call(R4_PX_OVR, h.ticker) ? R4_PX_OVR[h.ticker] : h.price;
     let shares = 0;
     if (price && price > 0) shares = perStock / price;
     totalShares += shares;
@@ -4808,7 +4860,7 @@ function recalc() {
       <td>${h.name || ''}</td>
       <td class="${asymClass}">${fmtSig(h.asym120, false)}</td>
       <td class="${a20Class}">${fmtSig(h.a20, true)}</td>
-      <td>${price ? fmtMoney(price) : '—'}</td>
+      ${pxCell(h.ticker, h.price, R4_PX_OVR)}
       <td>${fmtMoney(perStock)}</td>
       <td><b>${fmtShares(displayShares)}</b></td>
       <td>${price ? fmtMoney(realCost) : '—'}</td>
@@ -4842,9 +4894,13 @@ function recalc() {
   document.getElementById('s-realcost').textContent =
     fmtMoney(totalRealCost) + '  (vs 分配 ' + diffStr + ')';
 
+  pxShowResetAll('px-reset-all', R4_PX_OVR);
   if (typeof rbRecalc === 'function') rbRecalc();
 }
 document.getElementById('capital').addEventListener('input', recalc);
+pxBind('tbody', 'px-reset-all', R4_PX_OVR,
+       tk => { const h = DATA.holdings.find(x => x.ticker === tk); return h ? h.price : null; },
+       () => recalc());
 document.getElementById('lev-select').addEventListener('change', recalc);
 recalc();
 
@@ -5128,6 +5184,7 @@ document.getElementById('symbol-select').addEventListener('change', function () 
     const expo = r * smoothExpo + (1 - r) * vt18Expo;
     return { exposure: expo, cash_pct: (1 - expo) * 100, holdings: holdings };
   }
+  const LV_PX_OVR = {};
   let lowvolTarget = [];                     // 换仓助手对照用: 当前 r/资金 下每只目标 {ticker,name,price,shares}
   function lvRecalc() {
     const rUsed = Math.min(1, Math.max(0, parseFloat(document.getElementById('lv-ratio').value) || 0.35));
@@ -5144,6 +5201,8 @@ document.getElementById('symbol-select').addEventListener('change', function () 
     lowvolTarget = [];
     let totAlloc = 0, totReal = 0;
     s.holdings.forEach(h => {
+      const closePx = h.price;
+      h = Object.assign({}, h, { price: Object.prototype.hasOwnProperty.call(LV_PX_OVR, h.ticker) ? LV_PX_OVR[h.ticker] : closePx });
       const alloc = h.weight * cap;
       const shares = (h.price && h.price > 0) ? Math.round(alloc / h.price * 10) / 10 : 0;
       const real = shares * (h.price || 0);
@@ -5156,7 +5215,7 @@ document.getElementById('symbol-select').addEventListener('change', function () 
         '<td>' + (h.name || '') + '</td>' +
         '<td>' + (h.rank_ma != null ? h.rank_ma : '—') + '</td>' +
         '<td>' + (h.weight * 100).toFixed(2) + '%</td>' +
-        '<td>' + (h.price ? lvFmt(h.price) : '—') + '</td>' +
+        pxCell(h.ticker, closePx, LV_PX_OVR) +
         '<td>' + lvFmt(alloc) + '</td>' +
         '<td><b>' + shDisp + '</b></td>' +
         '<td>' + (h.price ? lvFmt(real) : '—') + '</td>';
@@ -5169,6 +5228,7 @@ document.getElementById('symbol-select').addEventListener('change', function () 
     document.getElementById('lv-s-alloc').textContent = lvFmt(totAlloc);
     document.getElementById('lv-s-shares').textContent = '—';
     document.getElementById('lv-s-realcost').textContent = lvFmt(totReal);
+    pxShowResetAll('lv-px-reset-all', LV_PX_OVR);
 
     // 解释面板: 按腿分解 (随 r / 资金 即时更新; r=1 显示纯 smooth, r=0 纯 vt18)
     const exp = document.getElementById('lv-explain');
@@ -5210,6 +5270,9 @@ document.getElementById('symbol-select').addEventListener('change', function () 
     lvRbRecalc();
   }
   document.getElementById('lv-capital').addEventListener('input', lvRecalc);
+  pxBind('lv-tbody', 'lv-px-reset-all', LV_PX_OVR,
+         tk => { const h = smoothM[tk] || vt18M[tk]; return h ? h.price : null; },
+         () => lvRecalc());
   document.getElementById('lv-ratio').addEventListener('input', lvRecalc);
 
   /* ---------- 换仓助手 (LowVolatility 视图) ---------- */
