@@ -296,8 +296,8 @@ const DATA = {
   "risk_rebalance_date": "2026-12-28",
   "period_start": "2026-12-28",
   "period_end": "2026-12-31",
-  "price_date": "2026-12-29",
-  "generated_at": "2026-12-30 11:51:41",
+  "price_date": "2026-12-30",
+  "generated_at": "2026-12-31 11:50:07",
   "regime": "overnight",
   "signal_used": "A20 (overnight)",
   "spy_20d_ret_pct": -3.0169904197321795,
@@ -312,77 +312,77 @@ const DATA = {
     {
       "ticker": "NVDA",
       "name": "NVIDIA",
-      "price": 140.11,
-      "price_date": "2026-12-29",
+      "price": 136.67,
+      "price_date": "2026-12-30",
       "signal_used": "a20",
       "asym120": 0.5313104486403756,
       "a20": 0.03105380440007055,
-      "weight": 0.13420519882805337
+      "weight": 0.13212413572953774
     },
     {
       "ticker": "MU",
       "name": "MICRON TECHNOLOGY",
-      "price": 712.35,
-      "price_date": "2026-12-29",
+      "price": 698.22,
+      "price_date": "2026-12-30",
       "signal_used": "a20",
       "asym120": 0.8489882713155671,
       "a20": 0.0810991063723221,
-      "weight": 0.14591832061813162
+      "weight": 0.14435021565743125
     },
     {
       "ticker": "AMD",
       "name": "AMD",
-      "price": 476.95,
-      "price_date": "2026-12-29",
+      "price": 473.05,
+      "price_date": "2026-12-30",
       "signal_used": "a20",
       "asym120": 1.1162591350070001,
       "a20": 0.1489176630317044,
-      "weight": 0.15410908628888667
+      "weight": 0.1542663476679517
     },
     {
       "ticker": "AAPL",
       "name": "APPLE",
-      "price": 343.4,
-      "price_date": "2026-12-29",
+      "price": 339.98,
+      "price_date": "2026-12-30",
       "signal_used": "a20",
       "asym120": 1.1276252480216578,
       "a20": 0.04396393443204816,
-      "weight": 0.1465043898557322
+      "weight": 0.14639035875438855
     },
     {
       "ticker": "MSFT",
       "name": "MICROSOFT",
-      "price": 461.84,
-      "price_date": "2026-12-29",
+      "price": 462.17,
+      "price_date": "2026-12-30",
       "signal_used": "a20",
       "asym120": 0.42199218672103184,
       "a20": 0.09902398851913019,
-      "weight": 0.1455358701202915
+      "weight": 0.14699041364509857
     },
     {
       "ticker": "TSLA",
       "name": "TESLA",
-      "price": 384.24,
-      "price_date": "2026-12-29",
+      "price": 387.54,
+      "price_date": "2026-12-30",
       "signal_used": "a20",
       "asym120": 1.1226197338562744,
       "a20": 0.08356215033280612,
-      "weight": 0.13563079025813024
+      "weight": 0.13806417806894203
     },
     {
       "ticker": "SNDK",
       "name": "Sandisk",
-      "price": 86.52,
-      "price_date": "2026-12-29",
+      "price": 85.55,
+      "price_date": "2026-12-30",
       "signal_used": "a20",
       "asym120": 0.8261590779367844,
       "a20": 0.14586842496164376,
-      "weight": 0.1380963440307743
+      "weight": 0.13781435047665028
     }
   ]
 };
 const DATA_INDEX = {
-  "generated_at": "2026-12-30 11:51:41",
+  "generated_at": "2026-12-31 11:50:07",
   "start_date": "2026-01-26",
   "rows": [
     {
@@ -2782,6 +2782,17 @@ const DATA_INDEX = {
       "qqq_total_assets": 53716.81,
       "total_assets": 105509.61,
       "explanation": "QQQ close_55 卖出 200% 触发，但当前价 $674.72 < 平均成本 $628.03×1.30 = $816.44，跳过；SPY close_55 卖出 100% 触发，但当前价 $736.27 < 平均成本 $710.78×1.30 = $924.02，跳过"
+    },
+    {
+      "trade_date": "2026-12-30",
+      "spy_action": "跳过卖出（min_profit）",
+      "qqq_action": "跳过卖出（min_profit）",
+      "spy_avg_cost": 710.7841,
+      "qqq_avg_cost": 628.0343,
+      "spy_total_assets": 51324.31,
+      "qqq_total_assets": 53311.58,
+      "total_assets": 104635.88,
+      "explanation": "QQQ close_55 卖出 250% 触发，但当前价 $669.63 < 平均成本 $628.03×1.30 = $816.44，跳过；SPY close_55 卖出 150% 触发，但当前价 $729.61 < 平均成本 $710.78×1.30 = $924.02，跳过"
     }
   ],
   "prices": {
@@ -3721,6 +3732,10 @@ const DATA_INDEX = {
       {
         "date": "2026-12-29",
         "adjusted_close": 736.27
+      },
+      {
+        "date": "2026-12-30",
+        "adjusted_close": 729.61
       }
     ],
     "qqq": [
@@ -4659,6 +4674,10 @@ const DATA_INDEX = {
       {
         "date": "2026-12-29",
         "adjusted_close": 674.72
+      },
+      {
+        "date": "2026-12-30",
+        "adjusted_close": 669.63
       }
     ]
   }
@@ -4667,7 +4686,7 @@ const DATA_LOWVOL = {
   "rebalance_date": "2026-11-30",
   "period_start": "2026-12-01",
   "period_end": "2026-12-31",
-  "price_date": "2026-12-29",
+  "price_date": "2026-12-30",
   "generated_at": "2026-12-01 10:10:24",
   "blend_ratio": 0.35,
   "default_capital": 100000.0,
@@ -4681,140 +4700,140 @@ const DATA_LOWVOL = {
           "name": "APPLE",
           "rank_ma": 4,
           "weight": 0.035159,
-          "price": 343.4
+          "price": 339.98
         },
         {
           "ticker": "MRNA",
           "name": "MODERNA",
           "rank_ma": 35,
           "weight": 0.035159,
-          "price": 251.0
+          "price": 259.88
         },
         {
           "ticker": "XOM",
           "name": "EXXON MOBIL",
           "rank_ma": 33,
           "weight": 0.035159,
-          "price": 162.84
+          "price": 161.81
         },
         {
           "ticker": "WMT",
           "name": "WALMART",
           "rank_ma": 22,
           "weight": 0.035159,
-          "price": 124.61
+          "price": 123.3
         },
         {
           "ticker": "V",
           "name": "VISA",
           "rank_ma": 25,
           "weight": 0.035159,
-          "price": 446.89
+          "price": 443.11
         },
         {
           "ticker": "TXN",
           "name": "TEXAS INSTRUMENTS",
           "rank_ma": 31,
           "weight": 0.035159,
-          "price": 292.01
+          "price": 287.08
         },
         {
           "ticker": "BRK-B",
           "name": "BERKSHIRE",
           "rank_ma": 24,
           "weight": 0.035159,
-          "price": 590.88
+          "price": 591.36
         },
         {
           "ticker": "MSFT",
           "name": "MICROSOFT",
           "rank_ma": 5,
           "weight": 0.035159,
-          "price": 461.84
+          "price": 462.17
         },
         {
           "ticker": "TSLA",
           "name": "TESLA",
           "rank_ma": 6,
           "weight": 0.035159,
-          "price": 384.24
+          "price": 387.54
         },
         {
           "ticker": "MA",
           "name": "MASTERCARD",
           "rank_ma": 47,
           "weight": 0.035159,
-          "price": 683.18
+          "price": 676.52
         },
         {
           "ticker": "LLY",
           "name": "ELI LILLY",
           "rank_ma": 16,
           "weight": 0.035159,
-          "price": 1350.39
+          "price": 1339.25
         },
         {
           "ticker": "KO",
           "name": "COCA COLA",
           "rank_ma": 48,
           "weight": 0.035159,
-          "price": 94.7
+          "price": 94.11
         },
         {
           "ticker": "CVX",
           "name": "CHEVRON",
           "rank_ma": 50,
           "weight": 0.035159,
-          "price": 215.13
+          "price": 213.12
         },
         {
           "ticker": "CRWD",
           "name": "CROWDSTRIKE",
           "rank_ma": 32,
           "weight": 0.035159,
-          "price": 263.13
+          "price": 272.1
         },
         {
           "ticker": "COST",
           "name": "COSTCO",
           "rank_ma": 27,
           "weight": 0.035159,
-          "price": 1056.83
+          "price": 1053.83
         },
         {
           "ticker": "AMD",
           "name": "AMD",
           "rank_ma": 3,
           "weight": 0.011826,
-          "price": 476.95
+          "price": 473.05
         },
         {
           "ticker": "JNJ",
           "name": "JOHNSON & JOHNSON",
           "rank_ma": 41,
           "weight": 0.011826,
-          "price": 259.8
+          "price": 257.93
         },
         {
           "ticker": "META",
           "name": "META PLATFORMS",
           "rank_ma": 11,
           "weight": 0.011826,
-          "price": 722.07
+          "price": 705.19
         },
         {
           "ticker": "PANW",
           "name": "PALO ALTO NETWORKS",
           "rank_ma": 28,
           "weight": 0.011826,
-          "price": 507.71
+          "price": 522.92
         },
         {
           "ticker": "PLTR",
           "name": "PALANTIR TECHNOLOGIES",
           "rank_ma": 17,
           "weight": 0.011826,
-          "price": 208.53
+          "price": 212.92
         }
       ]
     },
@@ -4827,105 +4846,105 @@ const DATA_LOWVOL = {
           "name": "MODERNA",
           "rank_ma": 35,
           "weight": 0.066667,
-          "price": 251.0
+          "price": 259.88
         },
         {
           "ticker": "TSLA",
           "name": "TESLA",
           "rank_ma": 6,
           "weight": 0.066667,
-          "price": 384.24
+          "price": 387.54
         },
         {
           "ticker": "V",
           "name": "VISA",
           "rank_ma": 25,
           "weight": 0.066667,
-          "price": 446.89
+          "price": 443.11
         },
         {
           "ticker": "LLY",
           "name": "ELI LILLY",
           "rank_ma": 16,
           "weight": 0.066667,
-          "price": 1350.39
+          "price": 1339.25
         },
         {
           "ticker": "MA",
           "name": "MASTERCARD",
           "rank_ma": 47,
           "weight": 0.066667,
-          "price": 683.18
+          "price": 676.52
         },
         {
           "ticker": "WMT",
           "name": "WALMART",
           "rank_ma": 22,
           "weight": 0.066667,
-          "price": 124.61
+          "price": 123.3
         },
         {
           "ticker": "BRK-B",
           "name": "BERKSHIRE",
           "rank_ma": 24,
           "weight": 0.066667,
-          "price": 590.88
+          "price": 591.36
         },
         {
           "ticker": "AAPL",
           "name": "APPLE",
           "rank_ma": 4,
           "weight": 0.066667,
-          "price": 343.4
+          "price": 339.98
         },
         {
           "ticker": "COST",
           "name": "COSTCO",
           "rank_ma": 27,
           "weight": 0.066667,
-          "price": 1056.83
+          "price": 1053.83
         },
         {
           "ticker": "KO",
           "name": "COCA COLA",
           "rank_ma": 48,
           "weight": 0.066667,
-          "price": 94.7
+          "price": 94.11
         },
         {
           "ticker": "CVX",
           "name": "CHEVRON",
           "rank_ma": 50,
           "weight": 0.066667,
-          "price": 215.13
+          "price": 213.12
         },
         {
           "ticker": "CRWD",
           "name": "CROWDSTRIKE",
           "rank_ma": 32,
           "weight": 0.066667,
-          "price": 263.13
+          "price": 272.1
         },
         {
           "ticker": "MSFT",
           "name": "MICROSOFT",
           "rank_ma": 5,
           "weight": 0.066667,
-          "price": 461.84
+          "price": 462.17
         },
         {
           "ticker": "XOM",
           "name": "EXXON MOBIL",
           "rank_ma": 33,
           "weight": 0.066667,
-          "price": 162.84
+          "price": 161.81
         },
         {
           "ticker": "TXN",
           "name": "TEXAS INSTRUMENTS",
           "rank_ma": 31,
           "weight": 0.066667,
-          "price": 292.01
+          "price": 287.08
         }
       ]
     },
@@ -4938,146 +4957,146 @@ const DATA_LOWVOL = {
           "name": "AMD",
           "rank_ma": 3,
           "weight": 0.018193,
-          "price": 476.95
+          "price": 473.05
         },
         {
           "ticker": "PANW",
           "name": "PALO ALTO NETWORKS",
           "rank_ma": 28,
           "weight": 0.018193,
-          "price": 507.71
+          "price": 522.92
         },
         {
           "ticker": "CVX",
           "name": "CHEVRON",
           "rank_ma": 50,
           "weight": 0.018193,
-          "price": 215.13
+          "price": 213.12
         },
         {
           "ticker": "KO",
           "name": "COCA COLA",
           "rank_ma": 48,
           "weight": 0.018193,
-          "price": 94.7
+          "price": 94.11
         },
         {
           "ticker": "COST",
           "name": "COSTCO",
           "rank_ma": 27,
           "weight": 0.018193,
-          "price": 1056.83
+          "price": 1053.83
         },
         {
           "ticker": "BRK-B",
           "name": "BERKSHIRE",
           "rank_ma": 24,
           "weight": 0.018193,
-          "price": 590.88
+          "price": 591.36
         },
         {
           "ticker": "WMT",
           "name": "WALMART",
           "rank_ma": 22,
           "weight": 0.018193,
-          "price": 124.61
+          "price": 123.3
         },
         {
           "ticker": "TSLA",
           "name": "TESLA",
           "rank_ma": 6,
           "weight": 0.018193,
-          "price": 384.24
+          "price": 387.54
         },
         {
           "ticker": "META",
           "name": "META PLATFORMS",
           "rank_ma": 11,
           "weight": 0.018193,
-          "price": 722.07
+          "price": 705.19
         },
         {
           "ticker": "MA",
           "name": "MASTERCARD",
           "rank_ma": 47,
           "weight": 0.018193,
-          "price": 683.18
+          "price": 676.52
         },
         {
           "ticker": "XOM",
           "name": "EXXON MOBIL",
           "rank_ma": 33,
           "weight": 0.018193,
-          "price": 162.84
+          "price": 161.81
         },
         {
           "ticker": "V",
           "name": "VISA",
           "rank_ma": 25,
           "weight": 0.018193,
-          "price": 446.89
+          "price": 443.11
         },
         {
           "ticker": "JNJ",
           "name": "JOHNSON & JOHNSON",
           "rank_ma": 41,
           "weight": 0.018193,
-          "price": 259.8
+          "price": 257.93
         },
         {
           "ticker": "MSFT",
           "name": "MICROSOFT",
           "rank_ma": 5,
           "weight": 0.018193,
-          "price": 461.84
+          "price": 462.17
         },
         {
           "ticker": "PLTR",
           "name": "PALANTIR TECHNOLOGIES",
           "rank_ma": 17,
           "weight": 0.018193,
-          "price": 208.53
+          "price": 212.92
         },
         {
           "ticker": "MRNA",
           "name": "MODERNA",
           "rank_ma": 35,
           "weight": 0.018193,
-          "price": 251.0
+          "price": 259.88
         },
         {
           "ticker": "AAPL",
           "name": "APPLE",
           "rank_ma": 4,
           "weight": 0.018193,
-          "price": 343.4
+          "price": 339.98
         },
         {
           "ticker": "LLY",
           "name": "ELI LILLY",
           "rank_ma": 16,
           "weight": 0.018193,
-          "price": 1350.39
+          "price": 1339.25
         },
         {
           "ticker": "CRWD",
           "name": "CROWDSTRIKE",
           "rank_ma": 32,
           "weight": 0.018193,
-          "price": 263.13
+          "price": 272.1
         },
         {
           "ticker": "TXN",
           "name": "TEXAS INSTRUMENTS",
           "rank_ma": 31,
           "weight": 0.018193,
-          "price": 292.01
+          "price": 287.08
         }
       ]
     }
   }
 };
-const DATA_PX = {"price_date":"2026-12-29","px":{"AAL":12.17,"AAPL":343.4,"AAP":36.96,"AA":35.71,"ABBV":295.04,"ABNB":182.12,"ABT":106.98,"ACGL":103.58,"ACN":230.71,"ADBE":205.01,"ADI":358.64,"ADM":62.57,"ADP":321.36,"ADSK":220.18,"AEE":109.28,"AEP":126.41,"AFL":117.29,"AIG":77.62,"AIV":1.22,"AIZ":306.09,"AJG":288.36,"AKAM":122.0,"ALB":81.61,"ALGN":146.18,"ALK":36.1,"ALLE":183.6,"ALL":264.74,"AMAT":298.04,"AMCR":41.26,"AMD":476.95,"AME":241.57,"AMGN":476.59,"AMG":384.85,"AMP":479.48,"AMTM":24.22,"AMT":200.89,"AMZN":273.99,"ANET":232.72,"ANF":189.46,"ANSS":8.02,"AN":178.84,"AON":331.05,"AOS":61.72,"APA":43.11,"APD":297.07,"APH":78.38,"APO":116.76,"APP":493.94,"APTV":37.38,"ARES":131.14,"ARE":40.24,"ASH":71.8,"ATI":222.55,"ATO":166.42,"AVGO":397.98,"AVY":176.59,"AWK":153.97,"AXON":429.63,"AXP":305.86,"AYI":315.9,"AZO":3081.88,"A":185.13,"BAC":47.19,"BALL":65.77,"BAX":25.89,"BA":160.87,"BBWI":13.5,"BBY":95.12,"BC":71.76,"BDX":214.39,"BEN":31.49,"BE":208.51,"BF-B":27.52,"BFH":85.12,"BG":88.31,"BHF":28.33,"BIGGQ":0.0001,"BIIB":305.87,"BIO":349.34,"BKNG":149.19,"BKR":49.14,"BLDR":46.79,"BLK":1138.94,"BMY":56.41,"BNY":141.84,"BRK-B":590.88,"BRO":74.23,"BR":198.06,"BSX":46.01,"BWA":49.58,"BXP":63.57,"BX":115.26,"B":35.01,"CAG":13.77,"CAH":282.1,"CARR":50.53,"CAR":140.33,"CASY":777.71,"CAT":584.0,"CBOE":379.87,"CBRE":139.56,"CB":365.1,"CCEP":116.91,"CCI":90.98,"CCK":122.27,"CCL":29.85,"CDNS":279.02,"CDW":188.5,"CEG":278.82,"CE":44.61,"CFG":55.75,"CF":112.6,"CHD":108.99,"CHRW":146.46,"CHTR":182.95,"CIEN":264.99,"CINF":181.17,"CI":266.4,"CLF":13.81,"CLX":104.24,"CL":95.8,"CMCSA":27.51,"CME":323.66,"CMG":37.26,"CMI":453.63,"CMS":70.69,"CNC":65.18,"CNP":40.69,"CNX":34.29,"COF":169.58,"COHR":248.2,"COIN":96.4,"COO":58.06,"COP":139.56,"COR":366.76,"COST":1056.83,"COTY":3.61,"CPAY":468.93,"CPB":21.18,"CPRI":13.54,"CPRT":34.09,"CPT":100.92,"CRH":88.07,"CRL":361.58,"CRM":156.29,"CRWD":263.13,"CSCO":134.95,"CSGP":31.89,"CSX":50.13,"CTAS":231.82,"CTSH":61.41,"CTVA":7.7,"CVNA":79.76,"CVSA":116.43,"CVS":80.39,"CVX":215.13,"CXT":54.06,"CZR":29.87,"C":111.68,"DAL":83.14,"DASH":174.42,"DDOG":195.04,"DDS":468.88,"DD":153.12,"DECK":74.19,"DELL":357.18,"DE":636.11,"DGX":273.31,"DG":143.97,"DHI":130.48,"DHR":239.68,"DINO":90.0,"DIS":135.5,"DLR":171.59,"DLTR":151.14,"DLX":22.19,"DOC":20.77,"DOV":196.95,"DOW":26.92,"DPZ":382.02,"DRI":247.38,"DTE":137.18,"DUK":128.91,"DVA":162.81,"DVN":44.12,"DXCM":82.13,"DXC":14.75,"D":67.07,"EBAY":98.86,"ECHO":101.77,"ECL":306.71,"ED":117.88,"EFX":172.72,"EG":406.83,"EHC":126.8,"EIX":64.92,"ELV":394.92,"EL":102.36,"EME":688.13,"EMN":56.79,"EMR":164.95,"ENPH":22.12,"EOG":150.44,"EPAM":158.88,"EQIX":1072.01,"EQT":47.68,"ERIE":254.8,"ESS":279.66,"ES":70.28,"ETN":333.16,"ETR":106.77,"ETSY":74.8,"EVRG":84.37,"EW":105.3,"EXC":44.14,"EXE":84.12,"EXPD":204.52,"EXPE":232.53,"EXR":158.98,"FANG":176.65,"FAST":52.4,"FBIN":45.2,"FCPT":22.93,"FCX":50.77,"FDS":309.96,"FDXF":122.96,"FDX":315.19,"FERG":241.8,"FE":45.94,"FFIV":456.97,"FHN":20.35,"FICO":629.72,"FII":25.1352,"FISV":50.205,"FIS":24.95,"FITB":47.06,"FIX":1183.71,"FLEX":87.39,"FLR":51.78,"FLS":84.44,"FMCC":3.27,"FMC":3.26,"FNMA":3.4,"FOSL":7.3,"FOXA":74.25,"FOX":66.26,"FRCB":0.0003,"FRT":110.69,"FSLR":149.6,"FTI":62.93,"FTNT":208.01,"FTRE":23.46,"FTV":64.97,"F":12.52,"GAP":18.88,"GDDY":105.38,"GD":380.47,"GEHC":79.96,"GEN":33.33,"GEV":809.29,"GE":354.47,"GHC":1122.65,"GILD":165.89,"GIS":30.98,"GLW":105.91,"GL":142.97,"GME":21.11,"GM":90.62,"GNRC":239.06,"GNW":7.14,"GOOGL":285.55,"GOOG":281.75,"GPC":118.22,"GPN":89.14,"GRMN":285.73,"GS":813.62,"GT":2.95,"GWW":1433.09,"HAL":31.52,"HAS":106.37,"HBAN":13.44,"HCA":512.33,"HD":330.36,"HIG":129.56,"HII":323.45,"HLT":358.21,"HOG":30.15,"HONA":172.93,"HON":236.18,"HOOD":72.07,"HPE":49.1,"HPQ":32.68,"HP":36.11,"HRB":47.84,"HRL":18.81,"HSIC":85.23,"HST":24.45,"HSY":179.0,"HUBB":445.43,"HUM":445.49,"HWM":248.17,"IBKR":81.66,"IBM":284.51,"ICE":182.3,"IDXX":729.25,"IEX":231.72,"IFF":79.31,"ILMN":234.54,"INCY":114.51,"INTC":57.5,"INTU":277.85,"INVH":27.53,"IPGP":63.92,"IP":30.61,"IQV":276.31,"IRM":114.44,"IR":85.06,"ISRG":432.49,"ITT":229.17,"ITW":281.54,"IT":176.91,"IVZ":28.06,"JBHT":226.91,"JBL":296.02,"JCI":141.5,"JEF":40.51,"JKHY":156.83,"JNJ":259.8,"JPM":311.19,"J":145.29,"KBH":39.93,"KDP":33.5,"KEYS":302.36,"KEY":18.12,"KHC":24.64,"KIM":25.18,"KKR":93.26,"KLAC":139.43,"KMB":101.47,"KMI":34.1,"KMX":60.91,"KO":94.7,"KR":68.46,"KSS":22.89,"LDOS":139.73,"LEN":63.29,"LHX":273.84,"LH":384.04,"LII":353.26,"LIN":511.96,"LITE":626.93,"LKQ":19.17,"LLY":1350.39,"LMT":627.32,"LNC":39.76,"LNG":318.12,"LNT":70.97,"LOW":220.0,"LO":25.3055,"LPX":68.61,"LRCX":181.22,"LULU":97.78,"LUMN":5.12,"LUV":42.81,"LVS":36.72,"LW":50.49,"LYB":48.41,"LYV":194.38,"L":106.18,"MAA":121.98,"MAC":23.0,"MAR":408.67,"MAS":77.06,"MAT":13.93,"MA":683.18,"MBC":5.01,"MBI":4.46,"MCD":290.14,"MCHP":67.37,"MCK":1106.82,"MCO":482.41,"MDLZ":64.4,"MDT":93.36,"META":722.07,"MET":92.88,"MGM":33.09,"MHK":136.01,"MKC":47.63,"MLM":566.05,"MMM":190.66,"MNST":44.31,"MOH":232.46,"MOS":22.06,"MO":77.78,"MPC":376.57,"MPWR":1426.06,"MRK":138.08,"MRNA":251.0,"MRSH":215.53,"MRVL":159.62,"MSCI":653.53,"MSFT":461.84,"MSI":573.73,"MS":166.79,"MTB":191.4,"MTCH":42.38,"MTD":1687.43,"MTG":26.34,"MTW":24.14,"MUR":30.43,"MU":712.35,"M":17.84,"NAVI":6.14,"NBR":78.95,"NCLH":17.61,"NC":31.43,"NDAQ":115.51,"NDSN":325.11,"NEE":84.15,"NEM":106.37,"NFLX":63.024,"NI":43.69,"NKE":33.42,"NKTR":27.38,"NOC":582.75,"NOV":17.95,"NOW":80.25,"NRG":107.61,"NSC":334.79,"NTAP":201.59,"NTRS":156.29,"NUE":283.85,"NVDA":140.11,"NVR":4770.17,"NWL":5.72,"NWSA":26.63,"NWS":30.105,"NXPI":269.14,"NYT":78.98,"ODFL":172.58,"OI":4.29,"OKE":95.4,"OKTA":242.5,"OMC":91.1,"ON":67.55,"ORCL":115.26,"ORLY":90.84,"OTIS":71.58,"OXY":53.34,"O":59.71,"PANW":507.71,"PAYC":250.88,"PAYX":114.23,"PBI":14.96,"PCAR":107.91,"PCG":14.95,"PEG":75.42,"PENN":17.81,"PEP":141.85,"PFE":26.67,"PFG":99.25,"PGR":232.33,"PG":175.31,"PHIN":72.04,"PHM":113.43,"PH":959.06,"PKG":235.01,"PLD":131.64,"PLTR":208.53,"PM":185.67,"PNC":203.3,"PNR":66.35,"PNW":99.97,"PODD":139.4,"POOL":199.37,"PPG":117.35,"PPL":33.34,"PRGO":16.51,"PRU":112.09,"PSA":325.34,"PSX":261.85,"PTC":197.19,"PVH":90.17,"PWR":669.21,"PYPL":56.49,"P":135.64,"QCOM":163.08,"Q":108.53,"RCL":303.38,"RDDT":107.67,"REGN":1048.05,"REG":73.84,"RF":24.5,"RHI":34.63,"RIG":4.79,"RJF":152.78,"RKT":15.22,"RL":376.38,"RMD":239.62,"ROIV":42.67,"ROK":404.16,"ROL":39.03,"ROP":458.84,"ROST":197.85,"RRC":46.85,"RSG":251.84,"RTX":208.96,"RVTY":158.08,"R":278.16,"SANM":174.49,"SBAC":189.2,"SBUX":107.82,"SCHW":94.92,"SCI":75.29,"SEDG":20.88,"SHEL":99.25,"SHW":343.5,"SIG":93.63,"SITC":0.8,"SJM":130.27,"SKYD":8.68,"SLB":47.66,"SLG":52.47,"SLM":14.9,"SMCI":26.34,"SNA":353.01,"SNDK":86.52,"SNPS":419.66,"SN":247.06,"SOLS":70.61,"SOLV":89.08,"SO":94.09,"SPGI":471.05,"SPG":225.13,"SRE":78.87,"SSP":4.2,"STE":249.59,"STLD":229.78,"STT":157.21,"STX":602.76,"STZ":131.94,"SWKS":78.53,"SWK":101.56,"SW":39.29,"SYF":62.71,"SYK":295.67,"SYY":79.49,"TAP":36.87,"TDC":32.72,"TDG":1302.0,"TDY":666.83,"TEL":219.37,"TER":220.31,"TEX":59.67,"TFC":42.79,"TFX":161.18,"TGT":161.96,"THC":308.05,"TJX":141.18,"TKO":222.17,"TKR":108.79,"TMO":729.65,"TMUS":171.6,"TNL":80.87,"TPL":282.04,"TPR":133.83,"TRGP":320.14,"TRIP":7.23,"TRMB":57.79,"TROW":94.38,"TRV":388.22,"TSCO":36.69,"TSLA":384.24,"TSN":64.55,"TTD":14.79,"TTWO":208.82,"TT":392.43,"TWLO":175.47,"TXN":292.01,"TXT":81.39,"TYL":415.19,"T":24.41,"UAA":4.34,"UAL":107.88,"UA":4.17,"UBER":58.86,"UDR":38.3,"UHS":198.31,"UIS":2.95,"ULTA":608.28,"UL":65.21,"UNH":353.85,"UNM":78.04,"UNP":293.47,"UPS":115.86,"URBN":67.78,"URI":1131.71,"USB":53.32,"VEEV":277.2,"VFC":17.74,"VIAV":32.45,"VICI":24.08,"VLO":377.71,"VLTO":117.92,"VMC":287.69,"VMRK":68.08,"VNO":37.23,"VNT":44.58,"VRSK":214.82,"VRSN":349.15,"VRTX":522.24,"VRT":183.45,"VST":146.81,"VTRS":19.29,"VTR":92.23,"VYLR":67.09,"VYX":8.49,"VZ":51.45,"V":446.89,"WAB":289.93,"WAT":485.47,"WDAY":167.72,"WDC":350.88,"WEC":117.61,"WELL":263.08,"WFC":79.33,"WFRD":85.61,"WHR":20.47,"WMB":74.47,"WMT":124.61,"WM":243.42,"WOR":66.33,"WRB":75.17,"WSM":175.15,"WST":379.02,"WTW":357.665,"WU":5.91,"WYNN":81.53,"WY":19.32,"XEL":79.73,"XOM":162.84,"XRAY":7.635,"XRX":1.53,"XYL":98.19,"XYZ":72.64,"YUM":165.91,"ZBH":105.34,"ZBRA":332.21,"ZION":56.22,"ZTS":82.64,"qqq":674.72,"spy":736.27}};   /* 全库最新收盘价 {price_date, px:{TICKER:价}}, 给退出票计价 */
+const DATA_PX = {"price_date":"2026-12-30","px":{"AAL":12.37,"AAPL":339.98,"AAP":35.97,"AA":34.4,"ABBV":291.99,"ABNB":181.71,"ABT":111.44,"ACGL":103.47,"ACN":231.25,"ADBE":201.79,"ADI":354.56,"ADM":62.02,"ADP":321.51,"ADSK":216.19,"AEE":107.99,"AEP":124.86,"AFL":116.71,"AIG":77.29,"AIV":1.3,"AIZ":305.8,"AJG":284.88,"AKAM":125.32,"ALB":79.56,"ALGN":143.22,"ALK":36.69,"ALLE":182.42,"ALL":263.38,"AMAT":291.13,"AMCR":40.72,"AMD":473.05,"AME":238.59,"AMGN":472.89,"AMG":372.48,"AMP":473.82,"AMTM":24.34,"AMT":196.76,"AMZN":271.84,"ANET":233.24,"ANF":184.36,"ANSS":7.84,"AN":174.24,"AON":325.9,"AOS":60.77,"APA":42.95,"APD":293.59,"APH":77.75,"APO":114.14,"APP":495.14,"APTV":36.66,"ARES":127.3,"ARE":39.9,"ASH":71.61,"ATI":222.72,"ATO":164.58,"AVGO":393.69,"AVY":175.07,"AWK":152.05,"AXON":433.06,"AXP":301.47,"AYI":310.71,"AZO":3050.76,"A":183.71,"BAC":46.7,"BALL":64.78,"BAX":25.8,"BA":160.59,"BBWI":13.21,"BBY":94.11,"BC":69.9,"BDX":213.74,"BEN":30.77,"BE":210.36,"BF-B":26.98,"BFH":84.12,"BG":87.88,"BHF":28.9,"BIGGQ":0.0001,"BIIB":304.38,"BIO":345.84,"BKNG":146.78,"BKR":48.58,"BLDR":45.71,"BLK":1121.94,"BMY":56.04,"BNY":140.26,"BRK-B":591.36,"BRO":73.23,"BR":196.99,"BSX":45.33,"BWA":49.06,"BXP":62.58,"BX":113.42,"B":34.52,"CAG":13.31,"CAH":282.94,"CARR":49.4,"CAR":140.5,"CASY":770.8,"CAT":574.12,"CBOE":382.36,"CBRE":137.3,"CB":364.23,"CCEP":115.36,"CCI":89.15,"CCK":120.75,"CCL":30.23,"CDNS":272.15,"CDW":189.61,"CEG":270.99,"CE":43.79,"CFG":55.0,"CF":110.05,"CHD":107.33,"CHRW":145.42,"CHTR":179.2,"CIEN":261.11,"CINF":180.17,"CI":264.25,"CLF":13.66,"CLX":102.74,"CL":94.2,"CMCSA":27.37,"CME":324.22,"CMG":37.25,"CMI":446.26,"CMS":69.86,"CNC":64.22,"CNP":39.98,"CNX":34.01,"COF":166.79,"COHR":244.52,"COIN":93.3,"COO":58.32,"COP":138.39,"COR":365.75,"COST":1053.83,"COTY":3.46,"CPAY":465.71,"CPB":20.67,"CPRI":13.38,"CPRT":33.66,"CPT":99.28,"CRH":86.26,"CRL":360.53,"CRM":152.95,"CRWD":272.1,"CSCO":137.38,"CSGP":30.96,"CSX":49.62,"CTAS":228.95,"CTSH":61.02,"CTVA":7.42,"CVNA":78.02,"CVSA":112.28,"CVS":79.69,"CVX":213.12,"CXT":54.14,"CZR":29.73,"C":110.65,"DAL":84.47,"DASH":172.37,"DDOG":202.44,"DDS":469.18,"DD":151.81,"DECK":73.45,"DELL":359.36,"DE":627.68,"DGX":273.63,"DG":141.92,"DHI":127.09,"DHR":237.23,"DINO":89.55,"DIS":134.86,"DLR":169.92,"DLTR":149.38,"DLX":22.11,"DOC":20.55,"DOV":193.88,"DOW":26.21,"DPZ":378.23,"DRI":248.3,"DTE":135.0,"DUK":127.99,"DVA":162.35,"DVN":44.03,"DXCM":82.01,"DXC":14.59,"D":66.26,"EBAY":95.34,"ECHO":99.52,"ECL":304.19,"ED":116.61,"EFX":170.14,"EG":408.09,"EHC":125.93,"EIX":64.27,"ELV":392.07,"EL":101.13,"EME":684.75,"EMN":55.77,"EMR":162.81,"ENPH":21.63,"EOG":149.46,"EPAM":159.65,"EQIX":1064.84,"EQT":47.06,"ERIE":252.87,"ESS":275.63,"ES":69.13,"ETN":331.14,"ETR":105.57,"ETSY":68.84,"EVRG":83.31,"EW":104.26,"EXC":43.61,"EXE":82.53,"EXPD":203.85,"EXPE":229.95,"EXR":156.72,"FANG":174.69,"FAST":51.85,"FBIN":45.11,"FCPT":22.56,"FCX":50.03,"FDS":310.84,"FDXF":121.29,"FDX":310.75,"FERG":238.9,"FE":45.36,"FFIV":465.82,"FHN":20.17,"FICO":604.73,"FII":24.9207,"FISV":48.39,"FIS":23.96,"FITB":46.4,"FIX":1174.53,"FLEX":85.99,"FLR":51.16,"FLS":82.39,"FMCC":3.18,"FMC":3.16,"FNMA":3.35,"FOSL":7.5,"FOXA":74.18,"FOX":66.27,"FRCB":0.0003,"FRT":109.41,"FSLR":146.54,"FTI":61.85,"FTNT":214.82,"FTRE":22.31,"FTV":64.19,"F":12.43,"GAP":18.58,"GDDY":105.48,"GD":382.86,"GEHC":79.27,"GEN":34.86,"GEV":807.05,"GE":351.43,"GHC":1132.17,"GILD":164.59,"GIS":30.18,"GLW":104.44,"GL":141.13,"GME":20.91,"GM":90.63,"GNRC":238.77,"GNW":6.96,"GOOGL":282.05,"GOOG":278.39,"GPC":118.06,"GPN":87.23,"GRMN":287.82,"GS":803.22,"GT":2.86,"GWW":1419.45,"HAL":31.3,"HAS":103.9,"HBAN":13.26,"HCA":512.19,"HD":324.49,"HIG":128.47,"HII":323.12,"HLT":357.42,"HOG":29.62,"HONA":170.19,"HON":233.21,"HOOD":70.28,"HPE":49.44,"HPQ":32.01,"HP":35.4,"HRB":47.0,"HRL":18.55,"HSIC":84.78,"HST":24.17,"HSY":175.74,"HUBB":440.29,"HUM":442.23,"HWM":245.71,"IBKR":80.19,"IBM":285.59,"ICE":180.95,"IDXX":726.3,"IEX":229.13,"IFF":78.42,"ILMN":233.26,"INCY":113.21,"INTC":56.57,"INTU":275.7,"INVH":27.28,"IPGP":62.27,"IP":29.94,"IQV":274.02,"IRM":114.96,"IR":83.69,"ISRG":429.76,"ITT":225.78,"ITW":276.8,"IT":177.74,"IVZ":27.76,"JBHT":224.18,"JBL":293.89,"JCI":141.53,"JEF":40.16,"JKHY":154.91,"JNJ":257.93,"JPM":308.22,"J":143.87,"KBH":39.52,"KDP":33.09,"KEYS":299.63,"KEY":17.87,"KHC":23.98,"KIM":24.81,"KKR":91.36,"KLAC":137.29,"KMB":99.76,"KMI":34.04,"KMX":57.42,"KO":94.11,"KR":68.09,"KSS":22.17,"LDOS":142.15,"LEN":60.63,"LHX":275.91,"LH":381.76,"LII":343.95,"LIN":506.27,"LITE":620.41,"LKQ":18.71,"LLY":1339.25,"LMT":634.31,"LNC":38.95,"LNG":317.86,"LNT":70.23,"LOW":215.55,"LO":25.0398,"LPX":67.16,"LRCX":175.84,"LULU":97.86,"LUMN":4.92,"LUV":43.76,"LVS":35.85,"LW":49.95,"LYB":46.95,"LYV":193.19,"L":105.68,"MAA":119.91,"MAC":22.57,"MAR":408.38,"MAS":76.33,"MAT":13.72,"MA":676.52,"MBC":4.93,"MBI":4.39,"MCD":288.72,"MCHP":65.9,"MCK":1105.25,"MCO":480.68,"MDLZ":63.17,"MDT":92.99,"META":705.19,"MET":92.15,"MGM":32.15,"MHK":133.31,"MKC":46.67,"MLM":558.27,"MMM":188.44,"MNST":43.93,"MOH":232.5,"MOS":21.43,"MO":77.26,"MPC":376.13,"MPWR":1405.98,"MRK":137.2,"MRNA":259.88,"MRSH":213.24,"MRVL":157.96,"MSCI":652.18,"MSFT":462.17,"MSI":573.65,"MS":164.37,"MTB":189.06,"MTCH":42.535,"MTD":1672.94,"MTG":25.97,"MTW":23.89,"MUR":30.1,"MU":698.22,"M":17.36,"NAVI":6.08,"NBR":76.69,"NCLH":17.97,"NC":31.34,"NDAQ":115.62,"NDSN":322.94,"NEE":83.12,"NEM":104.77,"NFLX":62.28,"NI":42.97,"NKE":32.47,"NKTR":27.11,"NOC":587.76,"NOV":17.72,"NOW":81.02,"NRG":106.74,"NSC":331.41,"NTAP":206.05,"NTRS":154.67,"NUE":278.15,"NVDA":136.67,"NVR":4703.87,"NWL":5.58,"NWSA":26.38,"NWS":30.01,"NXPI":266.3,"NYT":78.73,"ODFL":170.94,"OI":3.9,"OKE":94.9,"OKTA":254.05,"OMC":91.58,"ON":66.52,"ORCL":113.42,"ORLY":89.78,"OTIS":69.66,"OXY":52.84,"O":58.91,"PANW":522.92,"PAYC":253.87,"PAYX":114.3,"PBI":14.59,"PCAR":106.04,"PCG":14.62,"PEG":74.22,"PENN":17.13,"PEP":138.78,"PFE":26.55,"PFG":97.86,"PGR":231.75,"PG":173.85,"PHIN":70.49,"PHM":110.52,"PH":950.96,"PKG":229.91,"PLD":129.58,"PLTR":212.92,"PM":184.48,"PNC":200.42,"PNR":64.9,"PNW":99.1,"PODD":138.88,"POOL":196.94,"PPG":115.49,"PPL":32.9,"PRGO":16.17,"PRU":111.02,"PSA":321.7,"PSX":260.14,"PTC":197.14,"PVH":87.36,"PWR":669.24,"PYPL":55.84,"P":139.17,"QCOM":160.38,"Q":107.2,"RCL":306.89,"RDDT":107.59,"REGN":1038.25,"REG":72.67,"RF":24.14,"RHI":34.7,"RIG":4.64,"RJF":151.23,"RKT":14.61,"RL":372.89,"RMD":237.79,"ROIV":42.63,"ROK":398.02,"ROL":38.77,"ROP":455.86,"ROST":196.21,"RRC":46.3,"RSG":251.16,"RTX":209.3,"RVTY":156.12,"R":275.09,"SANM":171.99,"SBAC":184.57,"SBUX":107.37,"SCHW":93.47,"SCI":74.91,"SEDG":19.94,"SHEL":98.8,"SHW":337.21,"SIG":92.69,"SITC":0.4349,"SJM":128.19,"SKYD":8.13,"SLB":47.07,"SLG":51.24,"SLM":14.65,"SMCI":26.07,"SNA":348.15,"SNDK":85.55,"SNPS":411.41,"SN":244.33,"SOLS":68.87,"SOLV":88.21,"SO":93.27,"SPGI":469.74,"SPG":221.99,"SRE":77.88,"SSP":4.19,"STE":248.02,"STLD":223.48,"STT":155.74,"STX":606.58,"STZ":128.14,"SWKS":77.56,"SWK":99.36,"SW":38.46,"SYF":62.08,"SYK":292.42,"SYY":78.4,"TAP":35.46,"TDC":33.06,"TDG":1293.24,"TDY":663.58,"TEL":216.72,"TER":217.18,"TEX":59.09,"TFC":42.04,"TFX":160.01,"TGT":158.41,"THC":306.51,"TJX":139.91,"TKO":224.36,"TKR":107.71,"TMO":724.79,"TMUS":168.08,"TNL":80.26,"TPL":280.57,"TPR":132.41,"TRGP":318.68,"TRIP":7.14,"TRMB":57.08,"TROW":92.6,"TRV":385.44,"TSCO":36.15,"TSLA":387.54,"TSN":63.76,"TTD":14.23,"TTWO":205.78,"TT":389.77,"TWLO":177.04,"TXN":287.08,"TXT":81.31,"TYL":414.52,"T":24.21,"UAA":4.44,"UAL":109.94,"UA":4.33,"UBER":58.27,"UDR":37.66,"UHS":195.23,"UIS":2.97,"ULTA":590.36,"UL":64.63,"UNH":349.5,"UNM":76.72,"UNP":291.18,"UPS":114.45,"URBN":66.22,"URI":1120.1,"USB":52.61,"VEEV":277.95,"VFC":17.33,"VIAV":32.56,"VICI":23.55,"VLO":375.14,"VLTO":117.25,"VMC":283.67,"VMRK":67.02,"VNO":36.68,"VNT":43.78,"VRSK":214.3,"VRSN":351.45,"VRTX":513.85,"VRT":180.58,"VST":142.48,"VTRS":19.12,"VTR":91.25,"VYLR":65.01,"VYX":8.13,"VZ":51.23,"V":443.11,"WAB":287.57,"WAT":480.07,"WDAY":168.55,"WDC":352.82,"WEC":116.59,"WELL":261.72,"WFC":78.48,"WFRD":83.47,"WHR":19.68,"WMB":74.04,"WMT":123.3,"WM":240.8,"WOR":64.78,"WRB":74.79,"WSM":173.22,"WST":377.15,"WTW":354.15,"WU":5.75,"WYNN":79.77,"WY":18.78,"XEL":78.84,"XOM":161.81,"XRAY":7.48,"XRX":1.37,"XYL":96.18,"XYZ":72.49,"YUM":165.16,"ZBH":104.54,"ZBRA":325.77,"ZION":55.36,"ZTS":82.85,"qqq":669.63,"spy":729.61}};   /* 全库最新收盘价 {price_date, px:{TICKER:价}}, 给退出票计价 */
 
 /* ==================== 策略切换 ==================== */
 let itPlotted = false;
